@@ -1,0 +1,22 @@
+<div class="<%= field_classes %>">
+  <label for="<%= @field_id %>" class="form-field__label">
+    <%= @label %>
+    <% if @required %>
+      <span class="form-field__required" aria-label="required">*</span>
+    <% end %>
+  </label>
+
+  <% if @help_text.present? %>
+    <div id="<%= @help_text_id %>" class="form-field__help-text">
+      <%= @help_text %>
+    </div>
+  <% end %>
+
+  <input <%= tag.attributes(input_attributes) %>>
+
+  <% if @error.present? %>
+    <div id="<%= @error_id %>" class="form-field__error" role="alert">
+      <%= @error %>
+    </div>
+  <% end %>
+</div>

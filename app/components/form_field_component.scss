@@ -1,0 +1,110 @@
+// ============================================================================
+// Form Field Component
+// ============================================================================
+// Accessible form field component following BEM methodology
+// Maximum nesting: 2-3 levels
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-4);
+}
+
+// ----------------------------------------------------------------------------
+// Elements
+// ----------------------------------------------------------------------------
+
+.form-field__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-900);
+  line-height: var(--line-height-tight);
+}
+
+.form-field__required {
+  color: var(--color-error-500);
+  margin-left: var(--spacing-1);
+}
+
+.form-field__help-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-600);
+  line-height: var(--line-height-normal);
+  margin-top: calc(var(--spacing-2) * -1);
+}
+
+.form-field__input {
+  width: 100%;
+  padding: var(--spacing-3);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-neutral-900);
+  background-color: var(--color-neutral-000);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-base);
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+
+  &::placeholder {
+    color: var(--color-neutral-500);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-neutral-400);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary-500);
+    box-shadow: var(--shadow-focus);
+  }
+
+  &:disabled {
+    background-color: var(--color-neutral-100);
+    color: var(--color-neutral-500);
+    cursor: not-allowed;
+  }
+}
+
+.form-field__error {
+  font-size: var(--font-size-sm);
+  color: var(--color-error-700);
+  line-height: var(--line-height-normal);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+
+  &::before {
+    content: "⚠";
+    flex-shrink: 0;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Modifiers
+// ----------------------------------------------------------------------------
+
+.form-field--error {
+  .form-field__label {
+    color: var(--color-error-700);
+  }
+
+  .form-field__input {
+    border-color: var(--color-error-500);
+
+    &:focus {
+      border-color: var(--color-error-700);
+      box-shadow: 0 0 0 3px var(--color-error-050);
+    }
+  }
+}
+
+.form-field--disabled {
+  opacity: 0.7;
+}
+
+// Special input type styling
+.form-field__input--error {
+  background-color: var(--color-error-050);
+}

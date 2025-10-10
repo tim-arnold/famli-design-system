@@ -1,0 +1,141 @@
+// ============================================================================
+// Button Component
+// ============================================================================
+// Accessible, flexible button component following BEM methodology
+// Maximum nesting: 2 levels (3 when necessary for pseudo-elements/states)
+
+.button {
+  // Base button styles
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  text-decoration: none;
+  border-radius: var(--radius-base);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+  white-space: nowrap;
+
+  // Focus state for accessibility
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+    box-shadow: var(--shadow-focus);
+  }
+
+  // Active state
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Variants (modifier classes)
+// ----------------------------------------------------------------------------
+
+.button--primary {
+  background-color: var(--color-primary-500);
+  color: var(--color-neutral-000);
+  border-color: var(--color-primary-500);
+
+  &:hover {
+    background-color: var(--color-primary-600);
+    border-color: var(--color-primary-600);
+  }
+
+  &:active {
+    background-color: var(--color-primary-700);
+    border-color: var(--color-primary-700);
+  }
+}
+
+.button--secondary {
+  background-color: var(--color-neutral-000);
+  color: var(--color-primary-600);
+  border-color: var(--color-primary-500);
+
+  &:hover {
+    background-color: var(--color-primary-050);
+    border-color: var(--color-primary-600);
+  }
+
+  &:active {
+    background-color: var(--color-primary-100);
+    border-color: var(--color-primary-700);
+  }
+}
+
+.button--tertiary {
+  background-color: transparent;
+  color: var(--color-primary-600);
+  border-color: transparent;
+
+  &:hover {
+    background-color: var(--color-primary-050);
+  }
+
+  &:active {
+    background-color: var(--color-primary-100);
+  }
+}
+
+.button--danger {
+  background-color: var(--color-error-500);
+  color: var(--color-neutral-000);
+  border-color: var(--color-error-500);
+
+  &:hover {
+    background-color: var(--color-error-700);
+    border-color: var(--color-error-700);
+  }
+
+  &:active {
+    background-color: var(--color-error-700);
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Sizes (modifier classes)
+// ----------------------------------------------------------------------------
+
+.button--small {
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-tight);
+}
+
+.button--medium {
+  padding: var(--spacing-3) var(--spacing-5);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-tight);
+}
+
+.button--large {
+  padding: var(--spacing-4) var(--spacing-6);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-tight);
+}
+
+// ----------------------------------------------------------------------------
+// Layout modifiers
+// ----------------------------------------------------------------------------
+
+.button--full-width {
+  width: 100%;
+}
+
+// ----------------------------------------------------------------------------
+// States
+// ----------------------------------------------------------------------------
+
+.button--disabled,
+.button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}

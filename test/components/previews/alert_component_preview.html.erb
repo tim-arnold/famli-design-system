@@ -1,0 +1,36 @@
+<div style="display: flex; flex-direction: column; gap: 1.5rem; padding: 2rem; max-width: 800px;">
+  <div>
+    <h3 style="margin-bottom: 1rem;">Info Alert</h3>
+    <%= render AlertComponent.new(variant: :info, title: "Information") do %>
+      Your session will expire in 10 minutes. Please save your work.
+    <% end %>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom: 1rem;">Success Alert</h3>
+    <%= render AlertComponent.new(variant: :success, title: "Application Submitted") do %>
+      Your FAMLI claim has been successfully submitted.
+    <% end %>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom: 1rem;">Warning Alert</h3>
+    <%= render AlertComponent.new(variant: :warning, title: "Action Required") do %>
+      You have incomplete information in your application.
+    <% end %>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom: 1rem;">Error Alert</h3>
+    <%= render AlertComponent.new(variant: :error, title: "Submission Error") do %>
+      There was a problem submitting your application.
+    <% end %>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom: 1rem;">Dismissible Alert</h3>
+    <%= render AlertComponent.new(variant: :info, dismissible: true) do %>
+      This alert can be dismissed.
+    <% end %>
+  </div>
+</div>

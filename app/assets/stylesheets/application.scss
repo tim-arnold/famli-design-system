@@ -1,0 +1,46 @@
+// ============================================================================
+// Application Stylesheet
+// ============================================================================
+// This file follows ITCSS (Inverted Triangle CSS) architecture
+// Organized from generic to specific, low to high specificity
+//
+// ITCSS Layers:
+// 1. Settings   - Variables, custom properties, design tokens
+// 2. Tools      - Mixins and functions
+// 3. Generic    - Resets, normalize
+// 4. Elements   - Base HTML element styles
+// 5. Components - Designed components, BEM blocks
+// 6. Utilities  - Helper classes, overrides
+
+// ----------------------------------------------------------------------------
+// Settings - Design tokens and custom properties
+// ----------------------------------------------------------------------------
+@import "settings/custom-properties";
+
+// ----------------------------------------------------------------------------
+// Tools - SCSS mixins and functions would go here
+// ----------------------------------------------------------------------------
+// (none yet - add as needed)
+
+// ----------------------------------------------------------------------------
+// Generic - Resets and normalize
+// ----------------------------------------------------------------------------
+@import "generic/reset";
+
+// ----------------------------------------------------------------------------
+// Elements - Base element styles
+// ----------------------------------------------------------------------------
+@import "elements/typography";
+
+// ----------------------------------------------------------------------------
+// Components - UI components
+// ----------------------------------------------------------------------------
+// Import component styles from app/components/
+@import "../../components/button_component";
+@import "../../components/alert_component";
+@import "../../components/form_field_component";
+
+// ----------------------------------------------------------------------------
+// Utilities - Helper classes
+// ----------------------------------------------------------------------------
+@import "utilities/accessibility";

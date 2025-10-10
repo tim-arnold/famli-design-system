@@ -1,0 +1,22 @@
+<div <%= tag.attributes(alert_attributes) %>>
+  <div class="alert__icon-wrapper">
+    <%= icon_svg %>
+  </div>
+
+  <div class="alert__content">
+    <% if @title.present? %>
+      <div class="alert__title"><%= @title %></div>
+    <% end %>
+    <div class="alert__message">
+      <%= content %>
+    </div>
+  </div>
+
+  <% if @dismissible %>
+    <button type="button" class="alert__dismiss" aria-label="Dismiss alert">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  <% end %>
+</div>

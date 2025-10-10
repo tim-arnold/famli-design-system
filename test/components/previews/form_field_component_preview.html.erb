@@ -1,0 +1,54 @@
+<div style="padding: 2rem; max-width: 600px; background-color: #ffffff;">
+  <h2 style="margin-bottom: 2rem;">FAMLI Claim Application</h2>
+
+  <%= render FormFieldComponent.new(
+    label: "First Name",
+    name: "first_name",
+    required: true
+  ) %>
+
+  <%= render FormFieldComponent.new(
+    label: "Last Name",
+    name: "last_name",
+    required: true
+  ) %>
+
+  <%= render FormFieldComponent.new(
+    label: "Email Address",
+    name: "email",
+    type: "email",
+    help_text: "We'll send your claim confirmation to this address.",
+    required: true
+  ) %>
+
+  <%= render FormFieldComponent.new(
+    label: "Phone Number",
+    name: "phone",
+    type: "tel",
+    help_text: "Include area code",
+    placeholder: "(555) 123-4567"
+  ) %>
+
+  <%= render FormFieldComponent.new(
+    label: "Date of Birth",
+    name: "dob",
+    type: "date",
+    required: true
+  ) %>
+
+  <%= render FormFieldComponent.new(
+    label: "Claim Amount (Example with Error)",
+    name: "amount_error",
+    value: "abc",
+    error: "Please enter a valid dollar amount"
+  ) %>
+
+  <div style="margin-top: 2rem;">
+    <%= render ButtonComponent.new(variant: :primary, type: "submit") do %>
+      Submit Application
+    <% end %>
+    <%= render ButtonComponent.new(variant: :secondary) do %>
+      Save Draft
+    <% end %>
+  </div>
+</div>

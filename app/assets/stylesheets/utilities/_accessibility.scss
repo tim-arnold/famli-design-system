@@ -1,0 +1,42 @@
+// ============================================================================
+// Accessibility Utilities
+// ============================================================================
+
+// Visually hidden but available to screen readers
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// Skip to main content link (for keyboard navigation)
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary-500);
+  color: var(--color-neutral-000);
+  padding: var(--spacing-2) var(--spacing-4);
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-base) 0;
+  z-index: var(--z-index-tooltip);
+
+  &:focus {
+    top: 0;
+  }
+}
+
+// Focus visible utility for enhanced focus states
+.focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+    box-shadow: var(--shadow-focus);
+  }
+}

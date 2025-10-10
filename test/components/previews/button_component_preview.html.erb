@@ -1,0 +1,46 @@
+<div style="display: flex; flex-direction: column; gap: 1.5rem; padding: 2rem;">
+  <div>
+    <h3 style="margin-bottom: 1rem;">Variants</h3>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <%= render ButtonComponent.new(variant: :primary) do %>
+        Primary
+      <% end %>
+      <%= render ButtonComponent.new(variant: :secondary) do %>
+        Secondary
+      <% end %>
+      <%= render ButtonComponent.new(variant: :tertiary) do %>
+        Tertiary
+      <% end %>
+      <%= render ButtonComponent.new(variant: :danger) do %>
+        Danger
+      <% end %>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom: 1rem;">Sizes</h3>
+    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+      <%= render ButtonComponent.new(size: :small) do %>
+        Small
+      <% end %>
+      <%= render ButtonComponent.new(size: :medium) do %>
+        Medium
+      <% end %>
+      <%= render ButtonComponent.new(size: :large) do %>
+        Large
+      <% end %>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="margin-bottom: 1rem;">States</h3>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <%= render ButtonComponent.new do %>
+        Default
+      <% end %>
+      <%= render ButtonComponent.new(disabled: true) do %>
+        Disabled
+      <% end %>
+    </div>
+  </div>
+</div>
