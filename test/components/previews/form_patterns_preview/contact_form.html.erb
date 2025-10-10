@@ -1,0 +1,39 @@
+<form style="max-width: 600px; padding: 2rem; background: var(--color-neutral-000); border-radius: var(--radius-lg);">
+  <%= render FormFieldComponent.new(
+    label: "Full Name",
+    name: "name",
+    required: true,
+    help_text: "Please enter your first and last name"
+  ) %>
+
+  <%= render FormFieldComponent.new(
+    label: "Email Address",
+    name: "email",
+    type: "email",
+    required: true,
+    help_text: "We'll respond to this address"
+  ) %>
+
+  <%= render FormFieldComponent.new(
+    label: "Subject",
+    name: "subject",
+    required: true
+  ) %>
+
+  <%= render FormFieldComponent.new(
+    label: "Message",
+    name: "message",
+    type: "textarea",
+    required: true,
+    help_text: "Please provide details about your inquiry"
+  ) %>
+
+  <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+    <%= render ButtonComponent.new(variant: :primary, type: "submit") do %>
+      Send Message
+    <% end %>
+    <%= render ButtonComponent.new(variant: :secondary) do %>
+      Cancel
+    <% end %>
+  </div>
+</form>

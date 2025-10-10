@@ -1,0 +1,80 @@
+<form style="max-width: 600px; padding: 2rem; background: var(--color-neutral-000); border-radius: var(--radius-lg);">
+  <h2 style="margin-bottom: 1rem;">Create Your Account</h2>
+  <p style="margin-bottom: 1.5rem; color: var(--color-neutral-700);">
+    Fill out the form below to get started with FAMLI.
+  </p>
+
+  <%= render AlertComponent.new(variant: :error, title: "Please correct the errors below") do %>
+    There were 2 errors with your submission.
+  <% end %>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;">
+    <%= render FormFieldComponent.new(
+      label: "First Name",
+      name: "first_name",
+      required: true,
+      value: "John"
+    ) %>
+
+    <%= render FormFieldComponent.new(
+      label: "Last Name",
+      name: "last_name",
+      required: true,
+      value: "Doe"
+    ) %>
+  </div>
+
+  <%= render FormFieldComponent.new(
+    label: "Email Address",
+    name: "email",
+    type: "email",
+    required: true,
+    value: "invalid-email",
+    error: "Please enter a valid email address"
+  ) %>
+
+  <%= render FormFieldComponent.new(
+    label: "Password",
+    name: "password",
+    type: "password",
+    required: true,
+    help_text: "Must be at least 8 characters with a mix of letters and numbers"
+  ) %>
+
+  <%= render FormFieldComponent.new(
+    label: "Confirm Password",
+    name: "password_confirmation",
+    type: "password",
+    required: true,
+    value: "different",
+    error: "Passwords do not match"
+  ) %>
+
+  <div style="margin-top: 1rem; margin-bottom: 1.5rem;">
+    <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: var(--font-size-sm);">
+      <input type="checkbox" name="terms" style="margin-top: 0.25rem;">
+      <span>
+        I agree to the <a href="#" style="color: var(--color-primary-600);">Terms of Service</a>
+        and <a href="#" style="color: var(--color-primary-600);">Privacy Policy</a>
+      </span>
+    </label>
+  </div>
+
+  <div style="display: flex; gap: 1rem;">
+    <%= render ButtonComponent.new(variant: :primary, type: "submit") do %>
+      Create Account
+    <% end %>
+    <%= render ButtonComponent.new(variant: :secondary) do %>
+      Cancel
+    <% end %>
+  </div>
+
+  <div style="margin-top: 1.5rem; text-align: center; padding-top: 1.5rem; border-top: 1px solid var(--color-neutral-200);">
+    <p style="font-size: var(--font-size-sm); color: var(--color-neutral-700);">
+      Already have an account?
+      <a href="#" style="color: var(--color-primary-600); text-decoration: none; font-weight: var(--font-weight-semibold);">
+        Sign in
+      </a>
+    </p>
+  </div>
+</form>
