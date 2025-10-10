@@ -35,6 +35,12 @@ class ButtonComponentPreview < ViewComponent::Preview
     end
   end
 
+  def ghost
+      render ButtonComponent.new(variant: :ghost) do
+          "Ghost Button"
+      end
+  end
+
   # Small button size
   # @label Small Size
   def small
