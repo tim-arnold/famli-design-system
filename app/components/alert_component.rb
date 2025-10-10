@@ -39,7 +39,7 @@ class AlertComponent < ViewComponent::Base
   private
 
   def alert_classes
-    classes = ["alert"]
+    classes = [ "alert" ]
     classes << "alert--#{@variant}"
     classes.join(" ")
   end

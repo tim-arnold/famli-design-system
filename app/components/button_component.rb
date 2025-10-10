@@ -41,7 +41,7 @@ class ButtonComponent < ViewComponent::Base
   private
 
   def button_classes
-    classes = ["button"]
+    classes = [ "button" ]
     classes << "button--#{@variant}"
     classes << "button--#{@size}"
     classes << "button--full-width" if @full_width

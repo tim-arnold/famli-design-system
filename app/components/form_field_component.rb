@@ -63,14 +63,14 @@ class FormFieldComponent < ViewComponent::Base
   private
 
   def field_classes
-    classes = ["form-field"]
+    classes = [ "form-field" ]
     classes << "form-field--error" if @error.present?
     classes << "form-field--disabled" if @disabled
     classes.join(" ")
   end
 
   def input_classes
-    classes = ["form-field__input"]
+    classes = [ "form-field__input" ]
     classes << "form-field__input--error" if @error.present?
     classes.join(" ")
   end
