@@ -1,0 +1,9 @@
+.my-component {
+  // Base styles
+  border: 1px solid;
+
+  // BEM modifiers
+  &--alert {
+    border-color: var(--color-error-700);
+  }
+}
